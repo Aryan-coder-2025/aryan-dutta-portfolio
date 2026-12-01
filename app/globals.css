@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+:root {
+  --font-syne: "Syne", sans-serif;
+  --font-dm-mono: "DM Mono", monospace;
+  --font-bricolage: "Bricolage Grotesque", sans-serif;
+  --bg: #050810;
+  --surface: #0c1120;
+  --surface2: #111827;
+  --border: #1e2d4a;
+  --border2: #243350;
+  --text: #e8edf7;
+  --muted: #7a8ba8;
+  --dim: #3a4d6a;
+  --accent: #3b82f6;
+  --accent2: #06b6d4;
+  --accent3: #8b5cf6;
+  --green: #10b981;
+  --amber: #f59e0b;
+}
+
+@layer base {
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: var(--font-bricolage); line-height: 1.6; overflow-x: hidden; }
+}
+.gradient-text { background: linear-gradient(135deg, var(--accent), var(--accent2), var(--accent3)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.gradient-text-blue { background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.animate-pulse-dot { animation: pulse-dot 2s infinite; }
+.animate-scroll-line { animation: scroll-ln 2s infinite; }
+.card-accent-line { position: relative; overflow: hidden; }
+.card-accent-line::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent2)); transform: scaleX(0); transform-origin: left; transition: transform 0.3s ease; }
+.card-accent-line:hover::before, .card-accent-line.featured::before { transform: scaleX(1); }
+.fade-up, .fade-s, .fp, .fc { opacity: 0; transform: translateY(20px); }
+.fade-up.visible, .fade-s.visible-s, .fp.vp, .fc.vc { opacity: 1; transform: none; }
+@keyframes pulse-dot { 0%,100%{opacity:1} 50%{opacity:0.3} }
+@keyframes scroll-ln { 0%{transform:scaleY(0);transform-origin:top} 50%{transform:scaleY(1);transform-origin:top} 51%{transform:scaleY(1);transform-origin:bottom} 100%{transform:scaleY(0);transform-origin:bottom} }
